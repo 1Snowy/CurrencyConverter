@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CurrencyConverter.MainPage"
+    Title="Конвертер валют"
+    BackgroundColor="#F3F4F6">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="22" Spacing="16">
+
+            <Label
+                Text="Конвертер валют"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#111827"/>
+
+            <Label
+                Text="Курсы Центрального банка РФ"
+                FontSize="14"
+                TextColor="#6B7280"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E7EB"
+                Padding="16">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Дата курса"
+                        FontAttributes="Bold"/>
+
+                    <DatePicker
+                        Date="{Binding SelectedDate}"
+                        Format="dd.MM.yyyy"
+                        DateSelected="OnDateSelected"/>
+
+                    <Label
+                        Text="{Binding DateMessage}"
+                        FontSize="12"
+                        TextColor="#2563EB"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E7EB"
+                Padding="16">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="У меня есть"
+                        FontAttributes="Bold"/>
+
+                    <Picker
+                        Title="Выберите валюту"
+                        ItemsSource="{Binding Currencies}"
+                        ItemDisplayBinding="{Binding DisplayName}"
+                        SelectedItem="{Binding SelectedFrom}"/>
+
+                    <Entry
+                        Placeholder="Введите сумму"
+                        Keyboard="Numeric"
+                        FontSize="24"
+                        Text="{Binding AmountFrom}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label
+                Text="↓"
+                FontSize="28"
+                HorizontalTextAlignment="Center"
+                TextColor="#2563EB"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E7EB"
+                Padding="16">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Хочу получить"
+                        FontAttributes="Bold"/>
+
+                    <Picker
+                        Title="Выберите валюту"
+                        ItemsSource="{Binding Currencies}"
+                        ItemDisplayBinding="{Binding DisplayName}"
+                        SelectedItem="{Binding SelectedTo}"/>
+
+                    <Entry
+                        Placeholder="Введите сумму"
+                        Keyboard="Numeric"
+                        FontSize="24"
+                        Text="{Binding AmountTo}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="#DC2626"
+                FontSize="13"/>
+
+            <Button
+                Text="Обновить курсы"
+                Clicked="OnRefreshClicked"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                CornerRadius="10"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
