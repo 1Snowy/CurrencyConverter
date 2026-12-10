@@ -23,10 +23,10 @@ jobs:
       run: dotnet workload install maui-windows
 
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore -r win-x64
 
     - name: Build solution
-      run: dotnet build --no-restore --configuration Release
+      run: dotnet build --no-restore --configuration Release -p:TargetFramework=net10.0-windows10.0.19041.0 -r win-x64
 
     - name: Run tests
-      run: dotnet test CurrencyConverter.Tests/CurrencyConverter.Tests.csproj --no-build --configuration Release --verbosity normal
+      run: dotnet test CurrencyConverter.Tests/CurrencyConverter.Tests.csproj --configuration Release --verbosity normal
