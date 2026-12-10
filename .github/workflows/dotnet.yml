@@ -22,11 +22,11 @@ jobs:
     - name: Install .NET MAUI workload
       run: dotnet workload install maui-windows
 
-    - name: Restore dependencies
-      run: dotnet restore -r win-x64
+    - name: Build Server
+      run: dotnet build CurrencyConverter.Server/CurrencyConverter.Server.csproj --configuration Release
 
-    - name: Build solution
-      run: dotnet build --no-restore --configuration Release -p:TargetFramework=net10.0-windows10.0.19041.0 -r win-x64
+    - name: Build MAUI Client (Windows)
+      run: dotnet build CurrencyConverter/CurrencyConverter.csproj --configuration Release -f net10.0-windows10.0.19041.0
 
     - name: Run tests
       run: dotnet test CurrencyConverter.Tests/CurrencyConverter.Tests.csproj --configuration Release --verbosity normal
