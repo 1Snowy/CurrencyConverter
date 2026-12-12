@@ -1,4 +1,5 @@
-﻿using CurrencyConverter.Server.Services;
+﻿
+using CurrencyConverter.Server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,12 +7,8 @@ builder.Services.AddMemoryCache();
 
 builder.Services.AddHttpClient<CurrencyRateService>(client =>
 {
-    client.BaseAddress = new Uri("https://cbr-xml-daily.ru");
+    client.BaseAddress = new Uri("https://www.cbr-xml-daily.ru/");
     client.Timeout = TimeSpan.FromSeconds(20);
-})
-.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
-{
-    UseProxy = false
 });
 
 var app = builder.Build();
@@ -30,12 +27,10 @@ app.MapGet("/api/rates", async (
 
     if (selectedDate > DateTime.Today)
     {
-        return Results.BadRequest(
-            "Нельзя выбрать будущую дату");
+        return Results.BadRequest("Нельзя выбрать будущую дату");
     }
 
-    var result = await service.GetRatesAsync(
-        selectedDate, token);
+    var result = await service.GetRatesAsync(selectedDate, token);
 
     if (result == null)
     {
